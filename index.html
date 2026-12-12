@@ -4,13 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Yasin Glorious Emerald Edition</title>
-    <!-- Google Fonts: Noto Naskh Arabic (Bersih & Tegas) + Plus Jakarta Sans -->
+    <!-- Google Fonts untuk Latin & Fallback Arab -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
+        /* Font Resmi Mushaf Standar Indonesia (Kemenag RI) */
+        @font-face {
+            font-family: 'LPMQ Isep Misbah';
+            src: local('LPMQ Isep Misbah'),
+                 url('./LPMQ-IsepMisbah.ttf') format('truetype'),
+                 url('https://cdn.jsdelivr.net/gh/utrodus/flutter-ayatnesia-quran-search/assets/fonts/LPMQ-IsepMisbah.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
             --bg-dark-emerald: #0B2B1B;
             --bg-parchment-green: #0E3522;
@@ -97,12 +108,13 @@
         }
 
         .header-title {
-            font-family: 'Noto Naskh Arabic', serif;
-            font-weight: 700;
-            font-size: 1.85rem;
+            font-family: 'LPMQ Isep Misbah', 'Noto Naskh Arabic', serif;
+            font-weight: 400;
+            font-size: 1.9rem;
             color: var(--gold-light);
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 12px rgba(212, 175, 55, 0.5);
             margin-bottom: 2px;
+            line-height: 1.4;
         }
 
         .header-meta {
@@ -240,7 +252,7 @@
         .verse-page {
             width: 100%;
             height: 100%;
-            background: rgba(4, 22, 13, 0.8);
+            background: rgba(4, 22, 13, 0.82);
             border: 1px solid rgba(212, 175, 55, 0.45);
             border-radius: 8px;
             padding: 14px 12px;
@@ -268,14 +280,14 @@
             border-bottom: none;
         }
 
-        /* Teks Arab Bersih, Kontras Tinggi, Harakat Jelas */
+        /* Teks Arab Standar Kemenag (LPMQ Isep Misbah) */
         .arabic-text {
-            font-family: 'Noto Naskh Arabic', serif;
-            font-weight: 500;
+            font-family: 'LPMQ Isep Misbah', 'Noto Naskh Arabic', serif;
+            font-weight: 400;
             color: var(--gold-light);
             text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8);
             text-align: right;
-            line-height: 2.3;
+            line-height: 2.5;
             direction: rtl;
             margin-bottom: 8px;
             letter-spacing: 0;
@@ -283,9 +295,9 @@
         }
 
         /* Ukuran Font Dinamis */
-        .size-sedang { font-size: 1.85rem; }
-        .size-besar { font-size: 2.3rem; }
-        .size-sangat-besar { font-size: 2.85rem; line-height: 2.5; }
+        .size-sedang { font-size: 1.75rem; }
+        .size-besar { font-size: 2.15rem; }
+        .size-sangat-besar { font-size: 2.65rem; line-height: 2.7; }
 
         .translation-text {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -418,6 +430,7 @@
 
         async function fetchSurahData() {
             try {
+                // API eQuran.id menggunakan teks standar Kemenag RI
                 const resCorrect = await fetch('https://equran.id/api/v2/surat/36');
                 if (resCorrect.ok) {
                     const json = await resCorrect.json();
